@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分類作業</title>
+<style>
+  :root{color-scheme:light;--ink:#40384a;--muted:#695e70;--accent:#665677;--line:#e1d6cf;--paper:#fffdf9;--bg:#f8f1e9;--panel:#ede8f1;--error:#a93242}
+  *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  #app{max-width:780px;margin:auto;padding:clamp(14px,3vw,30px);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px}
+  .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;letter-spacing:.06em;padding:4px 2px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}.mark{display:grid;grid-template-columns:repeat(2,7px);gap:3px}.mark i{width:7px;height:7px;background:var(--accent);border-radius:2px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,36px);box-shadow:0 8px 28px #59432e08}
+  h1{font-size:clamp(25px,4vw,34px);line-height:1.3;margin:8px 0 16px;letter-spacing:.02em}p{font-size:17px;line-height:1.7;margin:12px 0}
+  .eyebrow{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.13em;margin:0 0 6px}.intro{color:var(--muted);margin-bottom:24px}.field{font-weight:700;display:block;margin:20px 0 8px}.fine{font-size:14px;color:var(--muted)}
+  input{font:inherit;font-size:18px;padding:14px;width:100%;border:1.5px solid #ad9eae;border-radius:12px;color:var(--ink);background:white}
+  button{font:inherit;font-size:18px;font-weight:700;padding:14px 20px;border:1.5px solid transparent;border-radius:14px;background:var(--accent);color:white;cursor:pointer;touch-action:manipulation}
+  button.alt{background:white;color:var(--accent);border-color:#ab9ab5}button.on{background:var(--accent);color:white;border-color:var(--accent)}
+  button:focus-visible,input:focus-visible{outline:3px solid #947bb0;outline-offset:3px}button:active{outline:2px solid #8c799d;outline-offset:2px}
+  .row{display:flex;gap:12px;margin:12px 0}.row button{flex:1;min-width:0}.primary{width:100%;margin-top:12px}
+  .hint{background:#f2edf4;border-radius:13px;padding:12px 15px;font-size:15px;line-height:1.65;color:#554861}
+  .keycap{display:inline-block;border:1px solid currentColor;border-radius:5px;min-width:25px;text-align:center;font-weight:700;padding:0 4px}
+  #s-task{gap:12px;padding:clamp(14px,3vw,24px)}
+  .progress-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.track{height:7px;border-radius:12px;overflow:hidden;background:#e9dfd9;margin:6px 0 2px}.fill{display:block;background:#82718e;height:100%;width:0%;border-radius:12px}
+  #labels{display:flex;gap:12px;min-height:64px}#labels div{flex:1;display:grid;place-items:center;text-align:center;background:var(--panel);border-radius:14px;padding:12px 8px;font-size:clamp(16px,3vw,21px);font-weight:700;line-height:1.5;color:#4e405c}
+  #stim{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(36px,7vw,52px);font-weight:700;min-height:clamp(130px,27vh,260px);background:white;border:1px solid var(--line);border-radius:20px;letter-spacing:.04em;padding:12px}
+  #err{color:var(--error);font-size:16px;font-weight:700;text-align:center;min-height:26px;line-height:1.4}
+  #keys{margin:0}#keys button{min-height:82px;font-size:20px;display:flex;align-items:center;justify-content:center;gap:11px}#keys .keycap{font-size:22px;padding:3px 8px}
+  #prog{text-align:center;color:var(--muted);font-size:14px}.note{color:var(--muted);font-size:14px}.endmark{width:54px;height:54px;border-radius:50%;background:var(--panel);color:var(--accent);font-size:30px;display:grid;place-items:center;margin-bottom:18px}
+  [hidden]{display:none!important}
+  @media(max-height:650px){#app{gap:9px;padding:10px}#s-task{gap:7px}#stim{min-height:100px}#keys button{min-height:62px}#labels{min-height:48px}#labels div{padding:7px}#err{min-height:23px}.mast{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="mast"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 分類作業</span><span>7 個區段 · 180 題</span></header>
+  <section id="s-start" class="panel">
+    <p class="eyebrow">開始之前</p><h1 id="title"></h1>
+    <p class="intro">歡迎參與！接下來將依照畫面指示，把出現的字詞分到左右兩邊。請盡量又快又正確地完成分類。</p>
+    <label for="pid" class="field">受測者代碼</label>
+    <input id="pid" autocomplete="off" placeholder="例如 P001" maxlength="40">
+    <p class="fine">請使用研究人員提供的代碼，不要輸入姓名或學號。</p>
+    <p class="field">這是你第幾次做這個作業？</p>
+    <div class="row"><button class="alt" id="ses1" aria-pressed="false">第 1 次</button><button class="alt" id="ses2" aria-pressed="false">第 2 次</button></div>
+    <div class="hint">電腦使用 <span class="keycap">E</span>（左）和 <span class="keycap">I</span>（右）；手機可直接點選左右按鈕。區段之間可以稍作休息。</div>
+    <p id="startMsg" role="alert" style="color:var(--error)"></p><button class="primary" id="go">開始</button>
+  </section>
+  <section id="s-inst" class="panel" hidden>
+    <p class="eyebrow" id="instKicker"></p><h1 id="instTitle"></h1>
+    <p class="note" id="instProgress"></p>
+    <p id="instText"></p>
+    <div class="hint">手機請按左右按鈕；電腦可按 <span class="keycap">E</span>（左）與 <span class="keycap">I</span>（右）。請盡量又快又正確。按錯時請改按另一邊。</div>
+    <p class="fine">準備好後再開始這個區段。</p><button class="primary" id="instGo">開始這個區段</button>
+  </section>
+  <section id="s-task" class="panel" hidden style="flex:1;display:flex;flex-direction:column">
+    <div class="progress-head"><span id="blockCount"></span><span id="totalCount"></span></div>
+    <div class="track" id="progressTrack" role="progressbar" aria-label="整體作答進度" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0"><span class="fill" id="progressFill"></span></div>
+    <div id="labels"><div id="labL"></div><div id="labR"></div></div>
+    <div id="stim"></div><div id="err" role="status"></div>
+    <div class="row" id="keys"><button id="btnL" aria-label="左邊 E"><span class="keycap">E</span> 左邊</button><button id="btnR" aria-label="右邊 I">右邊 <span class="keycap">I</span></button></div>
+    <div id="prog"></div>
+  </section>
+  <section id="s-end" class="panel" hidden>
+    <div class="endmark" aria-hidden="true">✓</div><p class="eyebrow">全部區段已完成</p><h1>作答完成</h1>
+    <p>謝謝你的參與！</p><p id="endMsg" role="status">資料傳送中，請不要關閉這個頁面。</p>
+    <button class="primary" id="dl" hidden>下載 CSV</button>
+  </section>
+</div>
+
+<script>
+/* ============ 設定區：只需要修改這裡 ============ */
+var CONFIG =  {
+  title: "分類作業",
+  c1: {"name": "貓", "items": ["小貓", "貓咪", "橘貓", "虎斑貓", "布偶貓"]},
+  c2: {"name": "狗", "items": ["小狗", "狗狗", "柴犬", "柯基犬", "貴賓犬"]},
+  pos: {"name": "愉快", "items": ["歡笑", "幸福", "喜愛", "美好", "舒適"]},
+  neg: {"name": "不愉快", "items": ["悲傷", "痛苦", "厭惡", "糟糕", "難受"]},
+  endpoint: "https://script.google.com/macros/s/AKfycbxKX9xExlhkQDpHtXrZjeklbLh2L_ERthsaxaiD0MrJlPh18hTXhMf-u1k68mv81ex5xA/exec"
+};
+/* ============ 設定區結束 ============ */
+
+var N = [20,20,20,40,20,20,40];           // 七個區段的嘗試次數
+var S = { id:"", session:0, order:0, trials:[], b:0, t:0, list:[], t0:0, on:false, firstErr:false };
+
+function $(i){ return document.getElementById(i); }
+function show(i){ ["s-start","s-inst","s-task","s-end"].forEach(function(k){ $(k).hidden = (k!==i); }); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i];a[i]=a[j];a[j]=x; } return a; }
+
+/* 依施測順序，回傳七個區段的安排。
+   正向屬性固定在左邊、負向屬性固定在右邊。
+   配對 A：概念 1 在左邊（與正向屬性同鍵）。配對 B：概念 1 在右邊（與負向屬性同鍵）。 */
+function blockPlan(order){
+  var first = order===1 ? "A" : "B", second = order===1 ? "B" : "A";
+  return [
+    {block:1, pairing:first,  phase:"single",   cats:["concept"]},
+    {block:2, pairing:first,  phase:"single",   cats:["attr"]},
+    {block:3, pairing:first,  phase:"practice", cats:["concept","attr"]},
+    {block:4, pairing:first,  phase:"test",     cats:["concept","attr"]},
+    {block:5, pairing:second, phase:"single",   cats:["concept"]},
+    {block:6, pairing:second, phase:"practice", cats:["concept","attr"]},
+    {block:7, pairing:second, phase:"test",     cats:["concept","attr"]}
+  ];
+}
+/* 回傳某個類別在這個配對之下的正確邊 */
+function sideOf(cat, pairing){
+  if(cat==="pos") return "L";
+  if(cat==="neg") return "R";
+  if(cat==="c1")  return pairing==="A" ? "L" : "R";
+  return pairing==="A" ? "R" : "L";
+}
+/* 產生一個區段的字詞清單 */
+function makeList(plan, n){
+  function pool(kind){
+    var keys = kind==="concept" ? ["c1","c2"] : ["pos","neg"], out=[];
+    keys.forEach(function(k){ CONFIG[k].items.forEach(function(w){ out.push({category:k, stimulus:w}); }); });
+    return out;
+  }
+  var bags = {}, list=[];
+  function draw(kind){
+    if(!bags[kind] || bags[kind].length===0) bags[kind] = shuffle(pool(kind));
+    var last = list.length ? list[list.length-1].stimulus : null;
+    if(bags[kind].length>1 && bags[kind][bags[kind].length-1].stimulus===last) bags[kind].unshift(bags[kind].pop());
+    return bags[kind].pop();
+  }
+  for(var i=0;i<n;i++){ list.push(draw(plan.cats[i % plan.cats.length])); }
+  return list;
+}
+
+/* ---------- 計分：D 分數（受測者看不到） ---------- */
+function mean(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return s/a.length; }
+function sd(a){ var m=mean(a), s=0; for(var i=0;i<a.length;i++) s+=(a[i]-m)*(a[i]-m); return Math.sqrt(s/(a.length-1)); }
+function scoreD(trials){
+  // 步驟 1：只用練習段與正式段
+  var use = trials.filter(function(r){ return r.phase==="practice" || r.phase==="test"; });
+  // 步驟 2：刪除超過 10000 毫秒的嘗試
+  use = use.filter(function(r){ return r.rt_ms <= 10000; });
+  // 步驟 3：每一段分別計算（配對 B 的平均 − 配對 A 的平均）÷ 全部反應時間的標準差
+  function part(phase){
+    var a = use.filter(function(r){ return r.phase===phase && r.pairing==="A"; }).map(function(r){ return r.rt_ms; });
+    var b = use.filter(function(r){ return r.phase===phase && r.pairing==="B"; }).map(function(r){ return r.rt_ms; });
+    if(a.length<2 || b.length<2) return null;
+    var spread = sd(a.concat(b));
+    return spread > 0 ? (mean(b)-mean(a)) / spread : null;
+  }
+  var dp = part("practice"), dt = part("test");
+  var fast = use.length ? use.filter(function(r){ return r.rt_ms < 300; }).length / use.length : null;
+  var errRate = use.length ? 1 - mean(use.map(function(r){ return r.correct; })) : null;
+  // 步驟 4：兩段取平均；步驟 5：過快反應超過 10% 時，D 分數設為缺失值
+  var D = (dp===null || dt===null || fast>0.10) ? null : (dp+dt)/2;
+  function r4(x){ return x===null || !Number.isFinite(x) ? "" : Math.round(x*10000)/10000; }
+  return { n_trials: use.length, error_rate: r4(errRate), fast_rate: r4(fast), D_practice: r4(dp), D_test: r4(dt), D: r4(D) };
+}
+
+/* ---------- 流程 ---------- */
+function setSession(n){ S.session=n; $("ses1").className = n===1?"on":"alt"; $("ses2").className = n===2?"on":"alt"; $("ses1").setAttribute("aria-pressed",String(n===1)); $("ses2").setAttribute("aria-pressed",String(n===2)); }
+function start(){
+  S.id = $("pid").value.trim();
+  if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(S.id)){ $("startMsg").textContent="請輸入英文字母或數字的代碼，例如 P001。請勿使用姓名或學號。"; return; }
+  if(!S.session){ $("startMsg").textContent="請先選擇這是第幾次。"; return; }
+  S.order = Math.random()<0.5 ? 1 : 2;
+  S.plan = blockPlan(S.order); S.b = 0;
+  showInst();
+}
+function labels(plan){
+  var L=[], R=[];
+  if(plan.cats.indexOf("concept")>=0){ (sideOf("c1",plan.pairing)==="L"?L:R).push(CONFIG.c1.name); (sideOf("c2",plan.pairing)==="L"?L:R).push(CONFIG.c2.name); }
+  if(plan.cats.indexOf("attr")>=0){ L.push(CONFIG.pos.name); R.push(CONFIG.neg.name); }
+  return {L:L.join(" 或 "), R:R.join(" 或 ")};
+}
+function showInst(){
+  var p = S.plan[S.b], lab = labels(p);
+  $("instKicker").textContent = p.block===1 ? "準備開始" : "區段休息";
+  $("instProgress").textContent = "已完成 " + S.trials.length + " / 180 題 · 本區段 " + N[S.b] + " 題";
+  $("instTitle").textContent = "第 " + p.block + " 個區段（共 7 個）";
+  $("instText").textContent = "畫面中央會出現字詞。字詞屬於「" + lab.L + "」時請按左邊；屬於「" + lab.R + "」時請按右邊。"
+    + (p.block===5 ? "請注意：左右兩邊的類別位置已經互換。" : "");
+  show("s-inst");
+}
+function startBlock(){
+  var p = S.plan[S.b], lab = labels(p);
+  S.list = makeList(p, N[S.b]); S.t = 0;
+  $("labL").textContent = lab.L; $("labR").textContent = lab.R;
+  show("s-task"); nextTrial();
+}
+function nextTrial(){
+  if(S.t >= S.list.length){ S.b++; if(S.b>=7) finish(); else showInst(); return; }
+  $("err").textContent = ""; $("stim").textContent = S.list[S.t].stimulus;
+  $("prog").textContent = "本區段第 " + (S.t+1) + " / " + S.list.length + " 題";
+  $("blockCount").textContent = "區段 " + (S.b+1) + " / 7";
+  $("totalCount").textContent = "已完成 " + S.trials.length + " / 180 題";
+  $("progressFill").style.width = (S.trials.length/180*100) + "%";
+  $("progressTrack").setAttribute("aria-valuenow",S.trials.length);
+  S.firstErr = false; S.t0 = performance.now(); S.on = true;
+}
+function answer(side){
+  if(!S.on) return;
+  var p = S.plan[S.b], item = S.list[S.t];
+  if(side !== sideOf(item.category, p.pairing)){ S.firstErr = true; $("err").textContent = "分類錯誤，請改按另一邊。"; return; }
+  S.on = false;
+  S.trials.push({ block:p.block, pairing:p.pairing, phase:p.phase, trial:S.t+1, category:item.category,
+                  stimulus:item.stimulus, correct:S.firstErr?0:1, rt_ms:Math.round(performance.now()-S.t0) });
+  S.t++; $("stim").textContent = "＋"; setTimeout(nextTrial, 250);
+}
+function toCSV(){
+  var head = ["participant_id","session","order","block","pairing","phase","trial","category","stimulus","correct","rt_ms"];
+  var rows = S.trials.map(function(r){ return [S.id,S.session,S.order,r.block,r.pairing,r.phase,r.trial,r.category,r.stimulus,r.correct,r.rt_ms].join(","); });
+  return "﻿" + head.join(",") + "\n" + rows.join("\n");
+}
+function offerDownload(){
+  $("endMsg").textContent = "資料沒有成功傳送。請按下方按鈕下載檔案，並且把檔案交給研究人員。";
+  $("dl").hidden = false;
+  $("dl").onclick = function(){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([toCSV()], {type:"text/csv"}));
+    a.download = "iat_" + S.id + "_s" + S.session + ".csv"; a.click();
+  };
+}
+function finish(){
+  show("s-end");
+  var payload = { id:S.id, session:S.session, order:S.order, trials:S.trials, score:scoreD(S.trials) };
+  if(!CONFIG.endpoint){ offerDownload(); return; }
+  fetch(CONFIG.endpoint, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })
+    .then(function(r){ return r.text(); })
+    .then(function(t){ if(t.trim()==="ok") $("endMsg").textContent = "資料已經送出，謝謝你的參與。現在可以關閉這個頁面。"; else offerDownload(); })
+    .catch(offerDownload);
+}
+
+$("title").textContent = CONFIG.title; document.title = CONFIG.title;
+$("ses1").onclick = function(){ setSession(1); }; $("ses2").onclick = function(){ setSession(2); };
+$("go").onclick = start; $("instGo").onclick = startBlock;
+$("btnL").onclick = function(){ answer("L"); }; $("btnR").onclick = function(){ answer("R"); };
+document.addEventListener("keydown", function(e){ if(e.repeat) return; var k=(e.key||"").toLowerCase(); if(k==="e") answer("L"); if(k==="i") answer("R"); });
+</script>
+</body>
+</html>
