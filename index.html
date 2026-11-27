@@ -27,6 +27,65 @@
   #err{color:var(--error);font-size:16px;font-weight:700;text-align:center;min-height:26px;line-height:1.4}
   #keys{margin:0}#keys button{min-height:82px;font-size:20px;display:flex;align-items:center;justify-content:center;gap:11px}#keys .keycap{font-size:22px;padding:3px 8px}
   #prog{text-align:center;color:var(--muted);font-size:14px}.note{color:var(--muted);font-size:14px}.endmark{width:54px;height:54px;border-radius:50%;background:var(--panel);color:var(--accent);font-size:30px;display:grid;place-items:center;margin-bottom:18px}
+
+  /* 研究說明的排版：只影響說明頁，不影響作答畫面與反應計時 */
+  .research-lead{font-size:17px;line-height:1.85;color:var(--ink);margin:12px 0 20px}
+  .consent-sheet{background:#faf7f5;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,23px);margin:18px 0 22px}
+  .consent-sheet h2{font-size:19px;line-height:1.55;margin:0 0 14px;color:#514361}
+  .consent-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 19px}
+  .consent-grid h3{font-size:15px;color:#635370;margin:0 0 5px}
+  .consent-grid p{font-size:15px;color:#584d60;line-height:1.75;margin:0}
+  .consent-agree{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1.5px solid #bfb0c6;border-radius:13px;background:#f5f0f6;cursor:pointer;margin:21px 0 5px;font-size:16px;line-height:1.65;font-weight:700}
+  .consent-agree input{appearance:auto;width:22px;height:22px;flex:0 0 22px;margin:3px 0 0;accent-color:var(--accent);cursor:pointer}
+  .consent-agree:focus-within{outline:3px solid #947bb0;outline-offset:3px}
+  .secondary-action{background:transparent;color:var(--accent);border:1.5px solid #ab9ab5;width:100%;margin-top:10px}
+  .section-intro{font-size:17px;color:var(--ink);line-height:1.8;margin:15px 0 12px}
+  .rule-label{font-weight:700;color:#554861;font-size:15px;margin:16px 0 7px}
+  .rule-hint{background:#f2edf4;border-radius:13px;padding:13px 15px;font-size:16px;line-height:1.75}
+  .end-description{font-size:17px;line-height:1.85;margin:13px 0;color:#584d60}
+  .end-learning{background:#f4f0f7;border-radius:16px;padding:17px 19px;margin:19px 0}
+  .end-learning h2{font-size:18px;margin:0 0 8px;color:#514361}
+  .end-learning p{font-size:15px;line-height:1.8;margin:0}
+  .end-status{font-size:15px;color:#554861;background:#f8f4ef;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px;line-height:1.7}
+
+  .contact-card{margin-top:22px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:13px;font-size:15px;line-height:1.7}
+  .contact-card strong{color:#514361}.contact-card p{font-size:15px;margin:5px 0 0}
+  .contact-card a{color:#604c83;font-weight:700;overflow-wrap:anywhere;text-underline-offset:3px}
+  .consent-grid strong{font-weight:700;color:#45374c}
+  .end-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 11px}
+  .end-facts>div{text-align:center;background:#f7f2f6;border:1px solid var(--line);padding:13px 7px;border-radius:13px}
+  .end-facts strong{display:block;font-size:30px;color:#5c4874;line-height:1.2;margin-bottom:5px}
+  .end-facts span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+  .end-learning p+p{margin-top:9px}
+  @media(max-width:480px){.end-facts strong{font-size:25px}.end-facts>div{padding:12px 4px}}
+  @media(max-width:580px){.consent-grid{grid-template-columns:1fr;gap:15px}.consent-sheet{margin:14px 0 18px}.research-lead{font-size:16px}.consent-sheet h2{font-size:18px}}
+
+  /* 精簡首頁：重點可快速閱讀，完整研究資訊需要時再展開 */
+  .research-lead{margin:9px 0 13px;line-height:1.65}
+  .quick-facts{background:#f2edf4;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#554861;line-height:1.5}
+  .consent-compact{margin:14px 0 10px;padding:15px 17px}
+  .consent-compact h2{font-size:17px;margin:0 0 7px}
+  .essentials{padding-left:1.3em;margin:5px 0 10px}
+  .essentials li{font-size:14px;line-height:1.55;margin:5px 0;color:#584d60}
+  .consent-details{border-top:1px solid var(--line);padding-top:9px}
+  .consent-details summary{font-size:14px;font-weight:700;cursor:pointer;color:#604c83;line-height:1.5}
+  .detail-body{padding-top:8px}
+  .detail-body p{font-size:14px;line-height:1.65;margin:7px 0}
+  .contact-inline{font-size:13px;line-height:1.5;color:var(--muted);margin:11px 0 0;overflow-wrap:anywhere}
+  .contact-inline a{color:#604c83;text-underline-offset:3px}
+  .consent-compact + .field{margin-top:13px}
+  .consent-agree{font-size:15px;line-height:1.5;margin:13px 0 0;padding:12px}
+  #s-start .field{margin:14px 0 6px}
+  #s-start .fine{font-size:13px;margin:5px 0}
+  #s-start .row{margin:7px 0}
+  #s-start .row button{padding:11px}
+  #s-start .primary{margin-top:8px}
+  #s-start .secondary-action{margin-top:7px;padding:10px}
+  #s-end .end-description{line-height:1.6;margin:8px 0}
+  #s-end .end-learning{padding:13px 16px;margin:13px 0}
+  #s-end .end-learning h2{font-size:17px}
+  #s-end .end-learning p{line-height:1.55}
+  #s-end .end-status{margin-top:13px}
   [hidden]{display:none!important}
   @media(max-height:650px){#app{gap:9px;padding:10px}#s-task{gap:7px}#stim{min-height:100px}#keys button{min-height:62px}#labels{min-height:48px}#labels div{padding:7px}#err{min-height:23px}.mast{font-size:12px}}
 </style>
@@ -35,22 +94,53 @@
 <div id="app">
   <header class="mast"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 分類作業</span><span>7 個區段 · 180 題</span></header>
   <section id="s-start" class="panel">
-    <p class="eyebrow">開始之前</p><h1 id="title"></h1>
-    <p class="intro">歡迎參與！接下來將依照畫面指示，把出現的字詞分到左右兩邊。請盡量又快又正確地完成分類。</p>
+    <p class="eyebrow">國立中山大學人力資源管理研究所｜學生課程實作</p>
+    <h1 id="title"></h1>
+    <p class="research-lead"><strong>🐱🐶 來試試你的快速分類反應！</strong><br>這是由中山大學人管所學生設計的課堂研究體驗，透過貓、狗與情緒字詞探索自動聯想。<strong>不是考試，也不會公布個人分數。</strong></p>
+    <div class="quick-facts">7 個階段・180 題・電腦按 E／I，手機點左右按鈕</div>
+    <div class="consent-sheet consent-compact" aria-labelledby="consentHeading">
+      <h2 id="consentHeading">研究參與重點</h2>
+      <ul class="essentials">
+        <li><strong>自由參與：</strong>可以選擇不參加，或在送出資料前隨時停止。</li>
+        <li><strong>記錄內容：</strong>不需姓名或學號；完成後會記錄受測代碼、作答次數、分類紀錄與反應時間。</li>
+        <li><strong>資料用途：</strong>僅供本次課堂試做及計分核對，保存在研究者管理、限制存取的 Google 試算表。</li>
+      </ul>
+      <details class="consent-details">
+        <summary>查看完整研究說明與資料保護資訊</summary>
+        <div class="detail-body">
+          <p><strong>研究目的：</strong>透過快速分類貓、狗及情緒字詞，探索概念配對與反應時間的關係。反應快慢不能直接代表個人喜好、能力或人格。</p>
+          <p><strong>參與方式：</strong>共有七階段、180 題。電腦使用 E（左）／I（右），手機使用左右按鈕；按錯時更正即可，各階段之間可稍作休息。</p>
+          <p><strong>資料說明：</strong>完整作答後，系統會傳送受測者代碼、作答次數、提交時間、呈現字詞、分類正誤與反應時間。研究者可用相同代碼比對兩次作答。不向其他受測者公開個別資料；若已完成提交，對資料使用或處理有疑問可憑代碼聯絡研究者。</p>
+          <p><strong>參與權益：</strong>本活動為學生課堂實作，非校方正式對外招募的研究。參與完全自願，拒絕或中途停止不會受到不利影響；完成前離開本網頁，不會由本網頁提交未完成的作答。</p>
+        </div>
+      </details>
+      <p class="contact-inline">研究聯絡信箱：<a href="mailto:claireweiyi1@gmail.com">claireweiyi1@gmail.com</a></p>
+    </div>
     <label for="pid" class="field">受測者代碼</label>
-    <input id="pid" autocomplete="off" placeholder="例如 P001" maxlength="40">
-    <p class="fine">請使用研究人員提供的代碼，不要輸入姓名或學號。</p>
-    <p class="field">這是你第幾次做這個作業？</p>
+    <input id="pid" autocomplete="off" placeholder="例如 P001" maxlength="40" aria-describedby="pidHelp">
+    <p class="fine" id="pidHelp">請使用研究者提供的代碼，不要填姓名或學號。</p>
+    <p class="field">這是你第幾次參與？</p>
     <div class="row"><button class="alt" id="ses1" aria-pressed="false">第 1 次</button><button class="alt" id="ses2" aria-pressed="false">第 2 次</button></div>
-    <div class="hint">電腦使用 <span class="keycap">E</span>（左）和 <span class="keycap">I</span>（右）；手機可直接點選左右按鈕。區段之間可以稍作休息。</div>
-    <p id="startMsg" role="alert" style="color:var(--error)"></p><button class="primary" id="go">開始</button>
+    <label class="consent-agree" for="consent"><input id="consent" type="checkbox"><span>我已閱讀研究說明，了解自願參與及資料用途，並同意參與。</span></label>
+    <p id="startMsg" role="alert" style="color:var(--error)"></p>
+    <button class="primary" id="go">開始分類體驗！</button>
+    <button class="secondary-action" id="noThanks" type="button">暫不參與</button>
+  </section>
+  <section id="s-decline" class="panel" hidden>
+    <div class="endmark" aria-hidden="true">♡</div>
+    <p class="eyebrow">尊重你的選擇</p><h1>謝謝你了解這場心理學探索</h1>
+    <p class="end-description">是否參與完全由你決定。你尚未開始測驗，因此不會產生或送出任何作答資料。</p>
+    <p class="end-description">謝謝你願意了解這項關於貓、狗與快速分類的課堂研究。</p>
+    <button class="secondary-action" id="backToInfo" type="button">返回研究說明</button>
   </section>
   <section id="s-inst" class="panel" hidden>
     <p class="eyebrow" id="instKicker"></p><h1 id="instTitle"></h1>
     <p class="note" id="instProgress"></p>
-    <p id="instText"></p>
-    <div class="hint">手機請按左右按鈕；電腦可按 <span class="keycap">E</span>（左）與 <span class="keycap">I</span>（右）。請盡量又快又正確。按錯時請改按另一邊。</div>
-    <p class="fine">準備好後再開始這個區段。</p><button class="primary" id="instGo">開始這個區段</button>
+    <p class="section-intro" id="instIntro"></p>
+    <p class="rule-label">這一段的分類方式</p>
+    <p class="rule-hint" id="instText"></p>
+    <div class="hint">請依照上方左右規則分類。電腦按 <span class="keycap">E</span>（左）或 <span class="keycap">I</span>（右）；手機點左右按鈕。按錯時，改按正確的一邊即可繼續。</div>
+    <p class="fine">這一段開始後會記錄反應時間，準備好再按下方按鈕。</p><button class="primary" id="instGo">準備好了，開始本段</button>
   </section>
   <section id="s-task" class="panel" hidden style="flex:1;display:flex;flex-direction:column">
     <div class="progress-head"><span id="blockCount"></span><span id="totalCount"></span></div>
@@ -61,9 +151,16 @@
     <div id="prog"></div>
   </section>
   <section id="s-end" class="panel" hidden>
-    <div class="endmark" aria-hidden="true">✓</div><p class="eyebrow">全部區段已完成</p><h1>作答完成</h1>
-    <p>謝謝你的參與！</p><p id="endMsg" role="status">資料傳送中，請不要關閉這個頁面。</p>
-    <button class="primary" id="dl" hidden>下載 CSV</button>
+    <div class="endmark" aria-hidden="true">✓</div>
+    <h1>🎉 完成啦，謝謝你的參與！</h1>
+    <p class="end-description">你完成了 <strong>7 個階段、180 次分類</strong>，幫助這項課堂研究探索快速反應與自動聯想。</p>
+    <div class="end-learning">
+      <h2>💡 今天的心理學小知識</h2>
+      <p>分類得比較快，<strong>不一定代表比較喜歡</strong>。熟悉程度、注意力與練習，都可能影響反應時間。</p>
+      <p class="fine">這是研究知識分享，不是個人測驗結果。</p>
+    </div>
+    <p class="end-status" id="endMsg" role="status">正在傳送作答紀錄，請暫時不要關閉網頁。</p>
+    <button class="primary" id="dl" hidden>下載 CSV，保留作答資料</button>
   </section>
 </div>
 
@@ -83,7 +180,7 @@ var N = [20,20,20,40,20,20,40];           // 七個區段的嘗試次數
 var S = { id:"", session:0, order:0, trials:[], b:0, t:0, list:[], t0:0, on:false, firstErr:false };
 
 function $(i){ return document.getElementById(i); }
-function show(i){ ["s-start","s-inst","s-task","s-end"].forEach(function(k){ $(k).hidden = (k!==i); }); }
+function show(i){ ["s-start","s-decline","s-inst","s-task","s-end"].forEach(function(k){ $(k).hidden = (k!==i); }); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i];a[i]=a[j];a[j]=x; } return a; }
 
 /* 依施測順序，回傳七個區段的安排。
@@ -157,6 +254,12 @@ function start(){
   S.id = $("pid").value.trim();
   if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(S.id)){ $("startMsg").textContent="請輸入英文字母或數字的代碼，例如 P001。請勿使用姓名或學號。"; return; }
   if(!S.session){ $("startMsg").textContent="請先選擇這是第幾次。"; return; }
+  if(!$("consent").checked){
+    $("startMsg").textContent="請先閱讀研究參與說明。如果同意參與，請勾選同意確認框。";
+    $("consent").focus();
+    return;
+  }
+  $("startMsg").textContent="";
   S.order = Math.random()<0.5 ? 1 : 2;
   S.plan = blockPlan(S.order); S.b = 0;
   showInst();
@@ -167,13 +270,23 @@ function labels(plan){
   if(plan.cats.indexOf("attr")>=0){ L.push(CONFIG.pos.name); R.push(CONFIG.neg.name); }
   return {L:L.join(" 或 "), R:R.join(" 或 ")};
 }
+/* 七段的中性引導文字；不改變任何分類、反應時間及計分規則。 */
+var BLOCK_GUIDES = [
+  "🐾 準備好了嗎？先從熟悉的貓與狗開始！中央會出現動物相關字詞，請依左右兩側的標籤分類。看清楚位置，跟著直覺開始吧！",
+  "😊 接下來換個主題！這次要辨認不同感受的字詞，將它們分成「愉快」或「不愉快」。記得又快又正確地分類喔！",
+  "🧩 現在要把動物與情緒字詞結合起來了！這是新的分類組合，請先熟悉畫面左右兩側的規則，再開始練習。",
+  "⚡ 挑戰繼續！這一階段延續剛才的組合，但題目比較多。保持專注，依照自然的反應節奏完成分類吧！",
+  "🔄 換個方向試試看！這一次，貓與狗的左右位置會交換。請先仔細確認新位置，再開始分類。",
+  "🎯 新的組合挑戰來了！現在再次結合動物與情緒字詞，但使用交換後的分類方式。看清楚左右標籤，再依新規則作答。",
+  "🌟 最後一個階段！維持剛才的分類方式，專心完成最後的挑戰。謝謝你一路上的投入，終點就在前方！"
+];
 function showInst(){
   var p = S.plan[S.b], lab = labels(p);
-  $("instKicker").textContent = p.block===1 ? "準備開始" : "區段休息";
+  $("instKicker").textContent = p.block===1 ? "準備開始" : "進入下一個區段";
   $("instProgress").textContent = "已完成 " + S.trials.length + " / 180 題 · 本區段 " + N[S.b] + " 題";
-  $("instTitle").textContent = "第 " + p.block + " 個區段（共 7 個）";
-  $("instText").textContent = "畫面中央會出現字詞。字詞屬於「" + lab.L + "」時請按左邊；屬於「" + lab.R + "」時請按右邊。"
-    + (p.block===5 ? "請注意：左右兩邊的類別位置已經互換。" : "");
+  $("instTitle").textContent = "第 " + p.block + " 階段｜" + ["認識貓與狗","感受大不同","分類大集合","挑戰繼續","換個方向試試看","新的組合挑戰","最後一哩路"][p.block-1];
+  $("instIntro").textContent = BLOCK_GUIDES[p.block-1];
+  $("instText").textContent = "字詞屬於「" + lab.L + "」請按左邊；屬於「" + lab.R + "」請按右邊。";
   show("s-inst");
 }
 function startBlock(){
@@ -207,7 +320,7 @@ function toCSV(){
   return "﻿" + head.join(",") + "\n" + rows.join("\n");
 }
 function offerDownload(){
-  $("endMsg").textContent = "資料沒有成功傳送。請按下方按鈕下載檔案，並且把檔案交給研究人員。";
+  $("endMsg").textContent = "資料尚未確認送出。請下載 CSV 並交給研究人員，保留你的作答紀錄。";
   $("dl").hidden = false;
   $("dl").onclick = function(){
     var a = document.createElement("a");
@@ -221,13 +334,16 @@ function finish(){
   if(!CONFIG.endpoint){ offerDownload(); return; }
   fetch(CONFIG.endpoint, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })
     .then(function(r){ return r.text(); })
-    .then(function(t){ if(t.trim()==="ok") $("endMsg").textContent = "資料已經送出，謝謝你的參與。現在可以關閉這個頁面。"; else offerDownload(); })
+    .then(function(t){ if(t.trim()==="ok") $("endMsg").textContent = "作答紀錄已成功送出！謝謝你參與，現在可以安心關閉網頁。"; else offerDownload(); })
     .catch(offerDownload);
 }
 
 $("title").textContent = CONFIG.title; document.title = CONFIG.title;
 $("ses1").onclick = function(){ setSession(1); }; $("ses2").onclick = function(){ setSession(2); };
+$("consent").addEventListener("change", function(){ $("startMsg").textContent=""; });
 $("go").onclick = start; $("instGo").onclick = startBlock;
+$("noThanks").onclick = function(){ S.on=false; show("s-decline"); };
+$("backToInfo").onclick = function(){ show("s-start"); };
 $("btnL").onclick = function(){ answer("L"); }; $("btnR").onclick = function(){ answer("R"); };
 document.addEventListener("keydown", function(e){ if(e.repeat) return; var k=(e.key||"").toLowerCase(); if(k==="e") answer("L"); if(k==="i") answer("R"); });
 </script>
